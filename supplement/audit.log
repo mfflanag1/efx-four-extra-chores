@@ -1,0 +1,3 @@
+{'EFX comparisons': 698046, 'Proposition O core': 331, 'agent subsets': 106752, 'bounded': 1152, 'core without two quadruples': 51, 'deletion bounds': 51052, 'examples': 2347, 'general': 1195, 'intervals': 3434}
+{'deficiency': 333, 'finite search': 14, 'four': 11, 'held': 732, 'long': 900, 'pair lift': 23, 'picking': 1090, 'prescribed': 307, 'remove': 292, 'round': 30, 'short': 112, 'singleton lift': 4, 'triples': 101}
+PASS

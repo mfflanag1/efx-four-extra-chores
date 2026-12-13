@@ -1,0 +1,579 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1.04in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,booktabs,array,xcolor,microtype,fancyhdr,needspace,hyperref}
+\definecolor{ink}{HTML}{142B43}\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={EFX through Four Chores Beyond Twice the Population},pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,urlcolor=accent,linkcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}\fancyhead[R]{\small\color{accent}EFX through Four Chores Beyond Twice the Population}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}
+\linespread{1.036}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\step}[1]{\Needspace{5\baselineskip}\par\medskip\noindent\textbf{\color{accent}#1}\par\nobreak\noindent}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+\noindent{\color{accent}\rule{\linewidth}{1.3pt}}\par
+\noindent{\sffamily\small\color{accent}\bfseries FAIR DIVISION\quad / \quad PREPRINT 1 \hfill 13 DECEMBER 2026}\par\medskip
+\noindent{\LARGE\bfseries EFX through Four Chores Beyond Twice the Population}\par\vspace{4pt}
+\noindent{\large\href{https://orcid.org/0009-0004-0602-1440}{Maxwell Flanagan}}\par\vspace{2pt}
+\noindent{\small Independent researcher, Brooklyn, NY, USA}\par\medskip
+\noindent\textbf{Abstract.}\enspace
+We propose a computer-assisted proof that for every population $n \ge 4$ and every inventory of $m \le 2n+4$ indivisible chores with additive costs drawn from a common positive pair $\{\alpha,\beta\}$, a complete EFX allocation exists and can be computed in polynomial time for explicit chores and rational costs (Theorem~P). No restriction is imposed on the number of distinct agent cost rows, on cheap-observer mask frequencies, or on cheap-neighborhood expansion. The proof reduces arbitrary deficiencies to a strengthened bounded-deletion induction via Tutte--Berge matching obstructions, pair compression, overlapping low-surplus counting, and a self-contained finite certificate at complements of size two and three (341,975 projection witnesses and 15,920 lifted profiles), requiring no earlier five- or six-agent census. Combining Theorem~P with minimum insertion of chores cheap to at least $n-1$ agents and full empty rounds extends complete EFX to larger starting inventories, including six agents with at most sixteen remaining chores. We also isolate a polynomial-time construction (Proposition~Q) for variable excess $m = 2n+s$ ($2 \le s \le n$) under explicit low-surplus cover conditions. Unrestricted existence for arbitrary inventories and Pareto efficiency remain open.
+\par\medskip
+\section{Theorem and reductions}
+\textbf{Theorem P.} Let \(n\ge4\) agents divide \(m\le2n+4\) indivisible chores with additive costs from a common pair of positive numbers. There is a complete EFX allocation. For rational costs one can construct one in polynomial time.
+
+Normalize costs to \(1,r\), \(r\ge1\). Write \(P_i\) for the pile assigned to agent \(i\). Complete EFX requires a partition of all labelled occurrences with \[
+                  c_i(P_i\setminus\{e\})\le c_i(P_j)
+       \qquad(i\ne j,\ e\in P_i).
+\] A mask lists the agents who see the item as cheap. A nonempty item has a nonempty mask. An empty item is expensive to everyone. An observer of a set of items sees every member as cheap. Let \(N(A)\) be the union of cheap rows over \(A\), and put \[
+ f(A)=|N(A)|-|A|,\qquad L=|N([n])|=n+u.
+\] Write \(M(T)\) for the number of nonempty masks contained in \(T\), called internal items of \(T\). Multiplicities count throughout. The surplus \(f\) is submodular by the union and intersection inequalities for neighborhoods.
+
+The point is to drop all assumptions about who has cheap items. When a group has too few neighbors, removing it can leave agents who would envy a returning pair even after deleting an item. We therefore solve a stronger problem inside the induction. We require the cost of every own deletion to be at most \(r+1\). This bound is only imposed on a reduced instance. The proof is computer-assisted at small complements and uses no previous five- or six-agent census. Sections 1 and 2 justify the induction. Section 3 reduces the theorem to bounded deletions. Sections 4 through 8 use matching obstructions, and Sections 9 through 13 treat inventories with one or two fewer empty items than agents. Section 14 gives the algorithm. Section 15 isolates a construction for variable \(s\) under additional hypotheses.
+
+\step{Initial reductions}
+
+Use induction on population and then on item count. At \(n=4\) use He and Tao \cite{ht}. At \(m\le2n\) use Kobayashi, Mahara and Sakamoto \cite{kms}. Hence \(n\ge5\) and \(m=2n+s\) for \(1\le s\le4\).
+
+For \(r\le2\) let the first \(s\) agents pick once and then run two full rounds in the same order, picking a cheapest remaining item. Between equal numbers of picks the earlier picker wins termwise. For the later picker, all but the last pick cost at most the next picks of the earlier agent, so the excess is at most \(r-1\le1\). This also suffices for a short picker against a long one by comparison of the full rounds. A long picker comparing to a short one can delete her initial item, cheapest in her pile, and compare termwise. Thus assume \(r>2\).
+
+We may defer an item cheap for at least \(n-1\) agents. Restore it to an EFX solution on one fewer item. Choose \(n-1\) such agents and let each point to an owner of a minimum pile in her view. On a directed cycle, including a loop, give each her indicated pile and add the item to one of them. Deleting any item leaves at most the old minimum there. Without a cycle all paths end at the remaining agent. Add the item to her pile. If her deletion tests fail, give her a cheapest pile, necessarily elsewhere. From its old owner follow the path to her, giving each displaced agent the indicated pile. The final predecessor receives the enlarged pile, previously a minimum for that predecessor. Others see only a weak increase up to permutation.
+
+If \(u\le s\), remove a round of \(n\) empty items, solve on \(n+s\le2n\) and restore one per pile. The smaller solution has no vacant pile by positivity. Old comparisons rise equally and deleting the added item helps at least as much. Assume \(u\ge s+1\).
+
+\step{The two internal bounds}
+
+We impose \[
+ M(T)\le 2|T|-1\quad(1\le |T|\le3),\qquad
+ M(T)\le 2|T|+1\quad(T\text{ proper}). \tag{1}
+\] To justify removals, on \(2k+s\) chores with \(k\ge s\) any complete EFX solution has all piles occupied and every own deletion costs at most \(2r\). If a pile has at most two items, compare to it and use its length for its own owner. Otherwise every pile has length three. For \(k=2,3\) use the projection tests below. For \(k=1\) with \(s=1\) use the sole pile.
+
+First remove any agent with two private items, giving her that pair and using induction. More generally if \(c\) removed agents take internal cheap pairs, each leaves one and each new pile costs \(2r\) to the remainder. This works whenever \(k=n-c\ge s\). If some take internal cheap triples instead, it suffices that all remaining piles have length at least two and all remaining deletions cost at most \(2r\).
+
+Next choose an inclusion-minimal proper violator \(C\) of the second bound, \(c=|C|\). It has at least \(2c+2\) internal items and every nonempty proper \(A\subset C\) touches at least \(2|A|+1\) of them by subtracting \(M(C\setminus A)\). Hall therefore assigns two apiece with \(t=0,1,2\) distinct owners getting one extra. For \(t=2\), the sets attaining just one extra have disjoint maximal members by submodularity of the internal neighborhood count minus twice the group size. Choose owners in no common such set. Use \(t=0\) if \(k\ge s\). When \(2\le k<s\) apply the finite lemma in Section 2.
+
+If \(k=1\), denote the last agent by \(q\). For \(s\le3\) take \(t=s-1\), leaving three items. For \(s=4\) take \(t=2\) if \(q\) sees at least three cheap items. The last four then leave at most \(r+2\le2r\). Otherwise use the following cases.
+
+\begin{itemize}
+\tightlist
+\item
+  With at least \(2c+3\) internal items we can take three extras. Give each agent two compulsory slots and a third slot accepting also any of \(c-3\) dummy items. A set of slots representing \(A\) and meeting a third slot has enough neighbors since the real neighborhood has size at least \(2|A|+3-(c-|A|)\), using the private-item bound for \(|A|=c-1\). For sets without third slots use the original bound. Retain three real extras and leave \(q\) three items.
+\item
+  With \(2c+2\) internal items and some item shared by \(q\) and \(p\in C\), give the shared item to \(p\) in addition to her pair. Choose both internal extras outside \(p\). Indeed the other \(c-1\) agents see at least \(2c+1\) internal items and cannot all lie in a common set with only one extra. The last three items suffice for \(q\), who sees two high items in every other pile.
+\item
+  With no sharing, the four other items are high to all of \(C\). Give \(q\) two of them including her private item if any. Use induction on \(C\) with \(2c+4\) chores. The pair costs \(2r\) there and \(q\) sees only expensive items there.
+\end{itemize}
+
+Finally if the first bound fails take a smallest violator \(C\), \(c=2\) or \(3\), with \(M(C)=2c+e\), \(e=0,1\). Every nonempty proper subset touches at least twice its size plus \(e+1\) internal items, by minimal size. Give two apiece and apply induction or the projection tests for \(k\ge s\). When \(k<s\) use Section 2. This proves the reduction to (1).
+
+\Needspace{8\baselineskip}\section{Small complements}
+\textbf{Finite lemma.} In either removal of a group \(C\) from Section 1 with \(2\le k\le3\), the original instance admits EFX. Here we assume the reductions preceding the respective removal. The following is the full specification of the finite part of the proof.
+
+Project each of the \(v\) items meeting the complement onto its \(k\) agents. Sort these nonempty masks into a tuple \(x\), preserving the original item identities for lifting. An assignment taking \(2c+t\) items at \(C\) and removing a subtuple \(J\) of \(x\) leaves \(x\setminus J\) padded with empty masks to length \(2k+s-t\). A successful projection has EFX, deletion bound \(2r\) and minimum pile length one if \(t=0\), two otherwise. All removed piles contain an internal pair, and any extra is cheap to its owner. These conditions prove every comparison across the cut.
+
+\step{Certificate tests}
+
+For \(k=2,3\), \(0\le j\le4\), enumerate all sorted nonempty tuples of length at most \(2k+j\) on the \(2^k-1\) nonzero masks, padded to that length with zeros at the end. The generator seeks a single allocation for each price interval with minimum length two, then one. The verifier regenerates the domains, checks labelled partitions, and checks every own deletion against every rival and \(2r\) at both endpoints. It uses the integer prices \[
+ (1,2), (1,3), (1,4), (1,5), (1,6), (1,7), (1,8), (0,1).
+\] Consecutive endpoints span all ratios above two by homogeneity and linearity, including the last cone. We also allow a single witness between the first and last endpoints. A missing witness only disables the corresponding reduction. No infeasibility claim is used.
+
+For \(s\le k\) the check with \(t=0\) always succeeds. For \(s>k\) consider each interval separately.
+
+\begin{itemize}
+\tightlist
+\item
+  In the first removal \(v\le2k+s-2\). Some \(t=0,1,2\) works with \(J\) empty in every case. All \(t\) extras can be internal.
+\item
+  In the last removal \(c\) ranges from \(5-k\) through three. Here \(v\le2k+s-e\) and \(v+c+e>k+s\) since \(L=2c+e+v\). Try \(t=0\) and also one internal extra if \(e=1\). Next, for each index of \(x\), test removing just that item as an extra, optionally also taking an internal extra when \(e=1\). If successful and the item meets \(C\), give it to any observer there. The internal extra may go to a different agent by the neighborhood bounds of Section 1.
+\item
+  In a remaining instance all indices where that test succeeded have masks wholly outside \(C\). Reject a putative exception if those masks alone violate \(M(T)\le 2|T|-1\) for \(|T|<c\) or \(M(T)\le2|T|+1\) otherwise on any nonempty subset of the complement. Only \((c,k)=(3,2)\) remains.
+\end{itemize}
+
+\step{Lifting the last tuples}
+
+For each remaining tuple let the three low bits denote \(C\). For each index try every extension into these bits, with no extension for indices forced outside, and total mask size at most three by deferral. Sort the extensions within equal projected masks. If two extensions can go to different agents of \(C\) and their joint removal succeeds for \(t=2\), give them as extras on internal pairs. Reject a remaining exception when its known masks already violate the small caps on one or two agents.
+
+Finally include every multiset of \(6+e\) nonempty masks on \(C\) obeying the singleton and pair caps there. Pad with empty masks to length \(10+s\). The check deliberately allows some superfluous profiles. After deduplication there are 15,920 full profiles. For each, the second generator supplies one partition valid on the entire price range. These full partitions only require EFX. The verifier checks them directly without relying on the search order or its pruning. This finishes both removals. \(\square\)
+
+\Needspace{8\baselineskip}\section{From deficiency to bounded deletions}
+Call an instance strict if \(f(A)>0\) on every nonempty \(A\). Call a complete EFX allocation bounded if \(c_i(P_i\setminus\{e\})\le r+1\) for all own deletions.
+
+\textbf{Bounded lemma.} Suppose \(n\ge s\), \(1\le s\le4\), \(m=2n+s\), \(r>2\), \(u\ge s+1\), the instance is strict and (1) holds. Assume also that \(n\ge5\) or \(M([n])\le2n+1\). Then a bounded allocation exists.
+
+We prove this lemma in the remaining sections. It permits small populations, and (1) includes the entire population in its first inequality when \(n\le3\). No upper bound on the mask sizes is assumed in this lemma.
+
+\step{Removing a minimizer}
+
+Take the largest minimizer \(S\) of \(f\) including the empty set as a candidate. It exists by submodularity. If \(S\) is empty, apply the lemma directly. Otherwise put \(a=|S|\), \(d=-f(S)\ge0\), \(k=n-a\). All \(a-d\) items of \(N(S)\) match into \(S\). If a subcollection touched fewer members than its size, removing those members would decrease \(f\).
+
+The \(k+u+d\) nonempty items outside \(N(S)\) are internal to the complement. Thus \(k+u+d\le2k+1\), giving \(k\ge s\) and \(n+s-u\ge a+d\). Give each matched agent her match and one empty item, and each unmatched agent two empty items. The remainder has \(2k+s\) items and spare count \(u+d\). Surplus on a nonempty remaining group \(A\) is \(f(S\cup A)-f(S)>0\) by maximality. All its internal counts are unchanged. Apply the bounded lemma there.
+
+Every returning pair costs at least \(r+1\) in every view. Its owner leaves at most \(r\) and sees all residual items as expensive. All residual piles are occupied. This proves the theorem given the lemma, including the case of arbitrary deficiency.
+
+\step{A preliminary step inside the lemma}
+
+We will use a singleton exchange. An agent with a singleton takes a minimum pile in her view, giving her singleton to its old owner if different, and adds an item held back that is cheap for her. Every deletion from the enlarged pile leaves at most the old minimum, hence at most \(r\). A displaced owner has a singleton. Other owners see only a weak increase up to permutation. This preserves bounded EFX and keeps other waiting singleton owners on singletons.
+
+When \(s=4,u\ge7\) or \(s=3,u\ge5\), first remove any isolated group of size \(a\) with exactly \(a+1\) neighbors, all internal. The complement has \(k=n-a\) agents and \(k+u-1\le2k+1\) nonempty items, giving \(k\ge u-2\ge s\) and at least \(a\) empty items. Match one cheap item per member, set aside those matches and \(a\) empty items, and solve the bounded problem on the complement. Its rows are unchanged, (1) persists and \(u\) drops by one. The spare group item becomes empty there.
+
+If that spare is in a pile of length at least two, give each returning agent her match and an empty item. Every old pile costs her at least \(r\), and each returning pile costs \(2r\) to old agents. If the spare is alone, every old deletion costs at most \(r\) by EFX. Start the returning agents with empty singletons. This is bounded EFX, so restore each match by singleton exchange. The preliminary step terminates by decreasing population.
+
+\step{Cases of the bounded lemma}
+
+For \(u\ge2s\) use the ordinary matching test. For \(u=2s-1\) with \(s\ge2\) use the test with one prescribed owner. The remaining cases are \(u=s+1\) for \(s=3,4\) and \((s,u)=(4,6)\). We handle them by reserving cheap pairs. In particular this last case includes the two unresolved sizes in Proposition O of the preceding note.
+
+\Needspace{8\baselineskip}\section{Two matching tests}
+\step{The ordinary test}
+
+For \(u\ge2s\) seek one cheap item per agent and two additional cheap items apiece for \(s\) agents. Call the two additional items a bonus. If the test succeeds, hold back one cheap item per owner as follows.
+
+For the \(s\) selected agents keep three cheap slots apiece. Give everyone else one cheap slot and one slot accepting own cheap items or items expensive to all selected agents. These slots have a matching. For sets of slots of the first kind only this is the successful test. Otherwise let \(T\) consist of unrepresented agents. Inaccessible chores have nonempty masks contained in \(T\) meeting the selected set. If any exist, the number of missing slots is at least \(2|T|+1\) and (1) applies because \(T\) is proper.
+
+Hold one cheap item per agent. The selected agents start with cheap pairs and the rest with singletons. This is EFX. First give singleton owners with own cheap singletons their held items. Use singleton exchanges on the other original singleton owners, whose singletons were high to all selected agents. Only those high items can now be singletons. Process each selected agent in turn. If still on her cheap pair it is a minimum, so add her held item. If displaced, use a singleton exchange. This gives bounded EFX. A pair leaves at most \(r\), a cheap triple leaves two and an enlargement from a singleton leaves at most \(r\).
+
+\step{The prescribed test}
+
+For \(u=2s-1\) call an agent eligible if every group containing her has surplus at least three. Prescribe four cheap slots to any eligible \(p\) and one to everyone else. Hall gives this baseline. Seek \(s-2\) bonuses at other owners. Success uses every nonempty item. At \(r\le3\) give each single one empty item. All rival piles cost at least three and all deletions cost at most three. At \(r>3\) start the single owners with empty singletons, holding their cheap items back. This is EFX since the quadruple leaves three and the triples leave two. Use singleton exchanges.
+
+Suppose there is no eligible agent. Match one cheap item \(e_i\) to each agent and let \(U\) be the \(2s-1\) remaining nonempty items. Every agent sees at most two of \(U\). Indeed she lies in a group of surplus at most two, and the group's own matches already occupy all but at most two of its neighbors.
+
+Select \(s\) distinct agents and give each a distinct cheap \(x_i\in U\). A maximal matching covers at least \(s\) items, since its matched rows cover all \(2s-1\) items and each sees at most two. Among selections of size \(s\) maximize the number of selected agents seeing two items of \(U\). Use \(e_i,x_i\) as a pair at each selected agent. We will assign the \(s-1\) remaining members of \(U\) as fillers to different pairs, and give the unused pair an empty item. Each other owner takes her match and an empty item.
+
+For a remaining filler \(y\) suppose somebody sees the entire triple \(e_i,x_i,y\). A group of surplus at most two containing that observer sees its own matches plus \(x_i,y\). It must contain \(i\) since otherwise \(e_i\) is a third extra. Thus if \(i\) sees two members of \(U\) then \(y\) must be her other one. If \(i\) sees just one, the observer sees two and is unselected since neither \(x_i\) nor \(y\) is assigned to her. Replacing \(i\) by this observer on \(x_i\) contradicts maximality.
+
+Each pair therefore excludes at most one filler. If all \(s\) pairs exclude the same one, replace one \(x_i\) by that filler. This keeps the objective maximal, and the other \(s-1\) now exclude no remaining filler. In either case Hall places all \(s-1\) fillers avoiding exclusions. The \(s\) triples have deletion cost at most \(r+1\) and all rivals cost at least \(r+1\) in every view. This completes the case without an eligible agent.
+
+\step{The obstruction when a test fails}
+
+We derive both matching formulas together. Delete a set \(H\) of \(h\) agents and \(d\) nonempty items. Let \(I\) be the \(i\) isolated surviving agents. Other components with agents have \(a_j\) agents and \(a_j+t_j\) local items. Set \(w=d-i\). In the ordinary case the optimum bonus count is the minimum of \[
+ B=h+w+\sum_j\lfloor t_j/2\rfloor .
+\] In the modified case minimize instead \[
+ B'=h-\mathbf1_{p\in H}+w-3\mathbf1_{p\in I}
+       +\sum_j\left\lfloor(t_j-3\mathbf1_{p\in j})/2\right\rfloor .
+\] Here \(p\in j\) means membership in that component. Failure gives \(B\le s-1\) or \(B'\le s-3\) respectively.
+
+For clarity, replace each ordinary agent by three copies with identical item neighbors and join two copies by a private edge. In the modified test \(p\) instead has four copies and no private edge. Start with the baseline and all private edges. Augment to maximum size preserving coverage of the copies. Each additional edge gives a bonus. In the Tutte--Berge formula \cite{goemans} partially deleted copy groups can be restored. A restored copy joins at most one surviving component, so loses at most one odd component per vertex restored. For whole groups, an isolated ordinary agent contributes one odd component, isolated \(p\) four, and each other agent component contributes the parity of \(t_j\) or \(t_j-3\) as appropriate. Including the isolated chores and subtracting the deleted vertices gives the two formulas above.
+
+Normalize a minimizing deletion by moving the local items of every component of nonpositive adjusted surplus to the deleted items. This replaces a half rounded down by the whole nonpositive surplus and preserves optimality. Thus \(t_j\ge1\) and a component containing the prescribed \(p\) has \(t_j\ge4\). Here and below deleted agents and items remain available for the allocation. No deleted item can have lost all its observers to \(H\), since restoring it would improve the objective. Write \(q\) for the number of groups with local items and \(e=M(H)\). Counting gives \[
+ \sum_j t_j=u+h-w-e. \tag{2}
+\] Always \(w\ge0\), with \(w\ge1\) if \(i>0\), and \(w\ge3\) if \(p\in I\), by the neighborhood bounds on \(I\). In particular \(h\le3\) in the ordinary test. In the modified test \(h\le2\) if \(p\in H\), and \(h\le1\) otherwise. Hence \(e\le2h-1\) when \(h>0\) by (1).
+
+\Needspace{8\baselineskip}\section{Assembling the components}
+We call each component with \(a_j\) agents and \(a_j+t_j\) items a group. A local item is visible as cheap only within its group and possibly to agents in \(H\). An intact group is one from which no local item has yet been taken. We assign \(s\) triples and otherwise pairs.
+
+\step{Restoring the deleted agents}
+
+Call a component odd when its adjusted surplus in the matching formula is odd. For every subset \(D\subseteq H\), let \(c\) be the number of odd components it touches and \(e_D\) the number of internal items of \(H\) it sees. Then \[
+             c+e_D\ \ge\ 3|D|+\delta ,
+             \qquad \delta=\mathbf1_{\text{modified test and }p\in D}. \tag{3}
+\] Restore \(D\) in the minimizing deletion, keeping all item deletions. The component terms can increase by at most \(\lfloor(c+e_D-|D|-3\delta)/2\rfloor\). Indeed sum the adjusted surpluses of all touched components, including even ones, before rounding. The restored items add \(e_D\), the restored agents subtract \(|D|+3\delta\), and each former odd term recovers a half. For an isolated restored agent, its negative adjusted surplus contributes in full, which only reduces the upper bound. The deletion cost drops by \(|D|-\delta\), proving (3).
+
+Count each odd component as one choice and each internal item of \(H\) as one. By (3), Hall gives three choices per deleted agent with no repetition. We can include all \(e\) internal items. These alone fit by (1) on every subset of \(H\), and augmentation preserves their coverage. From each chosen component take one visible local item. The resulting triples are entirely cheap to their owners and have a high item for everyone outside \(H\), since they contain an internal item or items of different components. Precisely \(3h-e\) groups lose one item each. Write \(\epsilon_j=1\) for such a group and zero otherwise.
+
+\step{Local pairs and deleted items}
+
+Give each member of \(I\) one deleted item and one empty item, with an exception for an isolated prescribed owner. The counts below guarantee enough empty items. For now suppose \(w\) deleted items remain. Assign these to different intact groups. If the assigned item is visible in its group, reserve it with a local item at an observer there. Otherwise use it as a fixed filler on a local cheap pair. Each member of the group sees some local item, and an intact group always supplies a pair since it has more local items than agents. We can also reserve ordinary local cheap pairs. All reservations have distinct owners and disjoint items.
+
+Here are further useful bounds.
+
+\begin{itemize}
+\tightlist
+\item
+  With \(h=0\) every group has at least two members, and one with \(t_j\ge2\) has at least three, by (1). An intact such group supplies two local pairs at different owners when \(t_j\ge2\). With \(h=1\) the same supply conclusion holds for an intact group with \(t_j\ge3\).
+\item
+  Indeed, if two disjoint pairs are impossible, any two rows with at least two local items have union of size at most three by Hall. If there are at least two such rows their union over all these rows has size at most their number plus one. A size-three row contains all the others, or we have intersecting two-sets. Counting the remaining rows forces \(t_j\le1\). With only one such row, at least \(t_j+1\) items are internal to that agent together with \(H\), contradicting (1) in the stated ranges.
+\item
+  After taking one item from a group of surplus at least two a local pair still exists by counting. A visible deleted item can replace one item of a two-pair assignment in an intact group while retaining two owners. If its observer is selected, replace one of her items. Otherwise pair it with a local neighbor of hers, keeping one of the original pairs avoiding that neighbor.
+\end{itemize}
+
+\step{Filling open piles}
+
+Let \(N=n-h-i\) be the population of the local groups. Write \(l_j\) for the number of their triples using two local items, \(v_j\) for those using one local item with a visible deleted item, and \(b_j\le l_j\) for those already completed with a fixed filler. Put \(b=\sum b_j\). There are \(N-b\) open piles. The local supply left in group \(j\) is \(a_j+t_j-\epsilon_j-2l_j-v_j\). Each open reservation there excludes its own group as filler. The required condition is therefore \[
+           t_j-\epsilon_j-l_j-b_j\le N-a_j-b. \tag{4}
+\] Indeed give every local group its own color and every remaining empty item a fresh color. Send these supplies to the open piles with capacity one per allowed color and pile. A single color has enough space by (4), or directly for a fresh color when a pile is open. Any two or more colors can jointly reach every vacancy, since a reserved pile excludes just one color and an ordinary pair accepts any two different colors. Total supply equals total vacancies. This proves feasibility by integral flow. All uses below leave open piles.
+
+Every pair leaves at most \(r\) and every reserved triple at most \(r+1\). Outside \(H\) every observer sees a high item in each rival pile. For a triple with a deleted item, a local item protects outside observers and the filler protects inside observers. For the piles at \(I\) the empty item suffices. Owners in \(H\) have entirely cheap triples and need only two items in every rival pile. This proves EFX whenever the counts and (4) are satisfied.
+
+\Needspace{8\baselineskip}\section{Eight or more spare items}
+Here \(s=4\). For the ordinary failure \(h+w+\sum\lfloor t_j/2\rfloor\le3\). Thus \[
+ t_j\le7-2h-2w,\qquad
+ q\ge u-6+w+3h-e,\qquad
+ q-(3h-e)\ge2+w. \tag{5}
+\] The last two follow by counting the odd groups via (2). There are enough empty items for \(I\), equivalently \(N+h\ge u-4\). When \(w=0\) there are no isolates. At \(w\ge1\) use \(N\ge q\) and (5) for \(h>0\), and \(N\ge2q\) for \(h=0\).
+
+\step{No agent deletion}
+
+Here \(N-a_j\ge2(q-1)\) for each group. Seek four triple owners, using one deleted item at each of \(w\) of them.
+
+For \(q\ge4\) choose four different groups including one of largest surplus. Give the \(w\) items to different selected groups, reserving local pairs in the other selected groups. With \(w\ge1\) the largest surplus is at most \(7-2w\le6-w\), so (4) follows even with \(w\) fixed fillers. With \(w=0\) at most one surplus can exceed six, and its local pair reduces the left side to at most six.
+
+At \(q=3\) we have \(w\le1\). For \(w=1\) the lists by (2) and the budget are \((1,1,5)\) and \((1,3,3)\). Give the deleted item to a surplus-one group, take two local pairs in a largest group and one in the remaining group. Even with a fixed filler the right side of (4) is at least three.
+
+For \(q=3,w=0\) take two local pairs in a largest group and one apiece elsewhere, except when the largest surplus is seven. Some surplus is at least three, the largest is at most six outside that exception, and every other surplus is at most three. This suffices since the right side is at least four. With a surplus of seven, take three local pairs there and one in another group. To see the supply of three, the graph is disconnected with no deletions. Its bonus optimum adds over components, and the zero deletion attains the minimum. Thus each component attains its own term \(\lfloor t_j/2\rfloor\), since each admits the baseline by strict surplus. Three bonuses give three disjoint cheap pairs.
+
+For \(q=2\) necessarily \(w=0\) and the lists are \((3,5)\) and \((1,7)\). In the former take two pairs per group. Each other group has at least three members. In the latter take three in the larger-surplus group and one in the other if that other group has at least four members. This meets (4). If it has size \(a\le3\), it is an isolated group with one spare item. The complement has \(k\) members and \(k+7\) internal items, giving \(k\ge6\) by (1). Thus \(n-4\ge a\) empty items are available and the reduction of Section 3 applies. This exhausts the possibilities by (5).
+
+\step{At least one deleted agent}
+
+Use (3) to assign \(h\) triples. We need \(4-h\) more. For \(w\ge1\) there are at least three intact groups by (5), enough for one reservation in each of \(4-h\) of them using the \(w\) items separately. We have \(q\ge2+w+h+1\) and \(t_j\le7-2h-2w\le3\). Thus \(N-a_j-b\ge q-1-w\ge3\) as required.
+
+For \(w=0\) and \(h\ge2\) at least two groups are intact. Take one local pair in each of \(4-h\) intact groups. Here \(q\ge h+3\) and \(t_j\le3\), so (4) holds.
+
+Finally \(w=0,h=1\). We have \(q\ge4\) and \(t_j\le5\). If at least three groups are intact use three of them, including any intact group of surplus five. In this case \(q\ge5\) and (4) holds since even a touched group with surplus five lost an item.
+
+With just two intact groups, \(q=5-e\) and (2) gives \(\sum(t_j-1)=u-4\ge4\). The budget is two for the floors, forcing either a five or two threes with all other surpluses one. If a largest group is intact take two pairs there and one in the other intact group. Otherwise take one pair in each intact group and one in a touched largest group. Since \(N-a_j\ge3\) and a group of surplus five loses at least two units from \(\epsilon_j+l_j\), (4) holds. This proves the ordinary case.
+
+\Needspace{8\baselineskip}\section{Seven spare items with a prescribed owner}
+\(s=4\) throughout this section. We now have \(u=7\) and \(B'\le1\). In all three cases below the lists follow by (2) and the budget. We spell out the allocations because individual rows may have degree two. None of the assignments after a failed test needs to give \(p\) four items.
+
+\step{The prescribed owner is deleted}
+
+Here \(h+w+\sum\lfloor t_j/2\rfloor\le2\). Thus \(h=1,2\) and \(q\ge3+3h+w-e\) by the odd count. Use (3) for \(H\), leaving at least \(3+w\) intact groups. Select \(4-h\) intact groups, assigning each of the \(w\) remaining deleted items to a different one, and take local pairs in the other selected groups. We have \(q\ge5+w\) and \(t_j\le3\). These bounds give \(N+h\ge3\) for the empty items and \(N-a_j-b\ge4\) in (4).
+
+\step{The prescribed owner has local items}
+
+The component containing \(p\) has surplus at least four and contributes \(\lfloor(t_j-3)/2\rfloor\). Hence \(h+w\le1\). At \(h=w=0\) the possible lists, with the prescribed component last, are \[
+ (1,6),\quad (1,1,5),\quad (3,4),\quad (1,2,4),\quad (1,1,1,4).
+\] For \((1,6)\) the isolated surplus-one group of size \(a\) can be removed. Its complement of size \(k\) has \(k+6\) internal items, so \(k\ge5\) by (1), and \(n-3\ge a\) empty items exist. For \((3,4)\) take two pairs apiece. With three groups take two in the prescribed group and one in each other. With four take one per group. In each case (4) follows since every other group has at least two agents.
+
+At \(w=1\) the list is \((1,1,4)\) with \(h=0\). Give the deleted item left over after the isolated agents to a smaller-surplus group. Take one local pair in the other such group and two in the prescribed group. We have \(N\ge6\) and \(N-a_j-b\ge3\), as needed.
+
+At \(h=1\) the list is a four and \(4-e\) ones. After (3) there are two intact groups. If the four is intact use two local pairs there and one pair in the other intact group. If touched it still supplies a pair, and the intact groups supply one each. There are at least four groups, so (4) follows.
+
+\step{The prescribed owner is isolated}
+
+Here \(w\ge3\) by eligibility and \(h+w+\sum\lfloor t_j/2\rfloor\le4\). Give \(p\) two visible deleted items and an empty item. We may insist on saving any one specified deleted item for use elsewhere since \(p\) sees at least four. Give each other isolate a deleted item and an empty item. This leaves \(w-1\) deleted items. We have \(N+h\ge3\) in every list below, so enough empty items exist.
+
+\begin{itemize}
+\tightlist
+\item
+  At \(w=4\) we have \(h=0\) and three surplus-one groups. Give each one deleted item. Each group has at least four agents outside it among the local groups, sufficient even with three fixed fillers.
+\item
+  At \(w=3,h=1\) there are \(5-e\) surplus-one groups. After (3) two are intact. Give them one deleted item each. There are at least four groups, so \(N-a_j-b\ge1\).
+\item
+  At \(w=3,h=0\) the lists are \((1,1,1,1)\), \((1,1,2)\) and \((1,3)\). In the first two lists give two different surplus-one groups a deleted item each and take a local pair in a third group. Even with two fixed fillers \(N-a_j-b\ge2\).
+\end{itemize}
+
+For \((1,3)\) call the groups \(A,B\) of sizes \(a,c\) respectively. We have \(a\ge2,c\ge3\). Take one reservation in \(A\) and two in \(B\), giving each group one deleted item. In \(B\) the two-pair rule in Section 5 permits this even if the item is visible. Let \(b_A,b_B\) indicate fixed fillers in these groups. For \(A\) condition (4) follows from \(c\ge3\). For \(B\) it becomes \[
+                   a+b_B\ge 2+b_A.
+\] Indeed \(l_B=1+b_B\). Only \(a=2\) requires care. If any deleted item is visible in \(A\), save it for \(A\) before making the isolated assignments. Then \(b_A=0\). If none is visible there, \(A\) is an isolated group with one spare item in the original instance. This was excluded in Section 3. This completes the prescribed test for \(s=4\). \(\square\)
+
+\Needspace{8\baselineskip}\section{The two tests for fewer extra chores}
+Here \(1\le s\le3\). The success rules in Section 4 already apply. We give the remaining component choices to make the dependence on \(s\) explicit.
+
+\step{Ordinary failure}
+
+Now \(B\le s-1\). Counting odd groups gives \[
+ t_j\le 2s-1-2h-2w,\qquad q\ge u-2s+2+w+3h-e .
+\] After the triples for \(H\) there are at least \(2+w\) intact groups. There are enough empties for \(I\), equivalently \(N+h\ge u-s\). This is automatic when \(w=0\) since \(i=0\). If \(w\ge1,h>0\), use \(N\ge q\) and \(e\le2h-1\). For \(w\ge1,h=0\) use \(N\ge2q\).
+
+For \(h>0\) choose \(s-h\) intact groups. Give each of the \(w\) items to a different chosen group, reserving a local pair in each other chosen group. Indeed \(w\le s-h-1\) and \(s-h\le2\). We have \(t_j\le3\) and \(N-a_j-b\ge q-1-w\ge3\), as needed in (4).
+
+For \(h=0\) and \(q\ge s\) choose \(s\) distinct groups including one of largest surplus. Assign the \(w\) items separately among them and reserve a local pair in each other selected group. Here \(N-a_j-b\ge 2(q-1)-w\). At \(w\ge1\) this is at least \(2+w\) and \(t_j\le5-2w\). At \(w=0\), for \(s=1\) every surplus is one and \(q\ge2\). For \(s=2,3\) the right side is at least \(2s-2\). At most one group has larger surplus and its pair reduces the left side by one.
+
+The only other possibility is \(s=3,q=2,w=0\). The budget and (2) give \((1,5)\) or \((3,3)\). The former was excluded in Section 3. In the latter take two pairs in one group and one in the other. Both groups have at least three members.
+
+\step{Prescribed failure}
+
+There can be no such failure for \(s=2\) since only the baseline is required. Let \(s=3\), \(u=5\), \(B'\le0\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(p\in H\) then \(h=1,w=0\) and every surplus is one. There are \(6-e\) groups. After the triple for \(H\) three are intact. Reserve a pair in two of these and use (4).
+\item
+  If \(p\) has local items, \(h=w=0\), her group has surplus four and a single other group has surplus one, excluded in Section 3.
+\item
+  If \(p\in I\) then \(w=3,h=0\) and there are two groups of surplus one. Give \(p\) two visible deleted items and an empty item, each other isolate a deleted item and an empty item. Each group has at least two members, so \(N\ge4\) and there are enough empty items. Send one remaining deleted item to each group. If neither is fixed or just one is fixed, (4) follows from \(N-a_j-b\ge1\). With both fixed its left side is negative.
+\end{itemize}
+
+In each case the filling rule gives bounded EFX.
+
+\Needspace{8\baselineskip}\section{Reserving pairs with one or two marked piles}
+We now have either \(s=3,4\) with \(u=s+1\) or \(s=4\) with \(u=6\). Here \(n\ge4\) by (1), and \(n\ge5\) in the second case. A \textbf{reservation} gives two cheap items to an owner, leaving one item to be added. Reservations have distinct owners and disjoint items. Make \(s\) triples this way and otherwise pairs. There are \(n-(u-s)\) empty items. We will mark \(u-s\) piles consisting of nonempty items and put exactly one empty item in every other pile. We need every observer of a marked pile, other than its owner, to have an entirely cheap triple. Such an observer leaves two and all piles have length at least two. Every other owner leaves at most \(r+1\) and sees a high item in every rival pile. This proves bounded EFX. A pair of nonempty items is \textbf{unique} if it has exactly one observer and \textbf{unobserved} if it has none.
+
+In any restricted incidence graph delete \(h\) agents and \(d\) items. Write \(v_j\) for the item counts in the remaining components containing agents. The maximum number of reservations is \[
+             \min\left(h+d+\sum_j\lfloor v_j/2\rfloor\right).
+\] Indeed give each agent two adjacent copies in the matching proof of Section 4. Their private edge supplies the baseline. A component has the parity of its item count, and isolated items contribute one each to the odd count. This gives the formula. With \(a\) surviving agents and floor budget \(B\), at most \(a+2B\) items remain visible. Equality requires one component per agent with an odd item count. We may assume no deleted item is invisible to all survivors, since restoring it would improve the minimum.
+
+\textbf{Compression.} With two marks we will sometimes replace one unobserved pair by one temporary item whose mask is the union of its two masks. If used in a reservation, expand it to both items, completing that triple. Its owner sees at least two items and nobody observes the triple. Otherwise use the two items as an ordinary marked pile. This operation keeps internal counts weakly smaller and decreases them strictly on any set containing the temporary mask.
+
+\step{A unique pair, alone or with a disjoint unobserved pair}
+
+Let \(p\) be the unique observer. If present, compress the other pair. If an unmarked original item is private to \(p\), replace one member of the unique pair by it. The temporary item cannot be private. By (1) all \(n+s-1\) available items now have an observer outside \(p\).
+
+Seek \(s-1\) reservations outside \(p\). If impossible, at a minimizing deletion let \(e\) count available items internal to the \(h\) deleted agents together with \(p\). Then \[
+ n+s-1-e-d\le n-1-h+2(s-2-h-d),\qquad e\ge4-s+3h+d.
+\] At \(h=0\) we have \(e=0\), otherwise \(e\le2h+1\) by (1). Only \(s=4,d=0,h=0,1\) with equality remain. At \(h=0\) a component of five items on one agent violates the pair cap together with \(p\). Two components of three violate the three-agent cap. At \(h=1\), three internal items and a component of three also violate that cap. Thus the reservations exist. Give \(p\) the unique pair with a spare real nonempty item. At least \(n-s+1\) items remain after the reservations, at least two in the compression case. Expand as prescribed and use empty items to finish.
+
+\step{An unobserved pair, alone or with a disjoint unobserved pair}
+
+In the single case assume no unique pair exists. In the double case assume there is no disjoint combination of a unique and an unobserved pair. Set aside one unobserved pair as an ordinary marked pile. Compress the other if present. Write \(X\) for the \(n+s-1\) remaining items, including the temporary item when present.
+
+Each original item in \(X\) has at least two observers. Otherwise strict surplus gives a unique pair through its observer, disjoint from at least one marked pair in the double case. Moreover any pair through an original item of \(X\) and another original item, even a marked one, cannot be unique, by the same disjointness. The temporary item has at least two observers by disjointness of the two masks, and pairing it with an original item of \(X\) cannot yield a unique observer either.
+
+When \(n=s=4\), one unobserved pair has been selected for marking. Its two masks partition the agents into two sides of size two, since every item has at least two observers. Each item of \(X\) is seen by whole sides. Each side sees at least five of the seven items by (1) on the opposite side. Give one agent both marks and a visible item of \(X\). The remaining three get two cheap items each by Hall. Each side retains at least four and together they see all six. Finish with empty items.
+
+Otherwise seek \(s\) reservations on \(X\). If successful expand as prescribed. When a temporary item remains unused there is room for a second ordinary marked pair since \(|X|-2s=n-s-1\ge1\) in that event. Suppose the minimum is at most \(s-1\).
+
+\begin{itemize}
+\tightlist
+\item
+  At \(h=1\) every undeleted item remains visible. Thus \(n+s-1-d\le n-1+2(s-2-d)\), forcing \(s=4,d=0\) and equality. At least two components have one item each on one agent since \(n\ge5\). Those items have precisely the deleted agent in common, impossible.
+\item
+  For \(h\ge2\) the internal count on the deleted agents is at least \(1-s+3h+d\) and at most \(2h-1\). Only \(s=4,h=2,d=0\) remains, with three internal items and one component per surviving agent. The temporary item cannot be internal by (1). The deleted agents both see all three internal items. Every member of an unobserved pair meeting these agents must meet both, by pairing it with an internal item. Hence each unobserved pair has a member missing both. That member cannot meet any original item of \(X\), since there is at most one surviving observer per item and unique pairs are excluded. In the single case this leaves at most one item in its observers' rows, violating strict surplus. In the double case such observers can only be the single surviving agent of the temporary item's component. Two private items there contradict (1).
+\item
+  At \(h=0\) we have \(n+s-1-d\le\lfloor n/2\rfloor+2(s-1-d)\) since every component with items uses at least two agents. Thus \((s,n)=(3,4),(4,5),(4,6)\), always with equality and \(d=0\). In the first and third cases all groups have two agents and three items by (1). In the middle case the groups have two and three agents with three and five items respectively. All caps are saturated, ruling out compression.
+\end{itemize}
+
+In these last single-mark cases some observer of one of the two marks lies in a two-agent group, since the disjoint masks use at least four agents. Give her both marks and one of the group's three items. Its other two items supply a reservation to the other agent. Use one reservation per remaining two-agent group (giving \(2+1=3\) triples for \((3,4)\), \(2+2=4\) for \((4,5)\), and \(2+2=4\) for \((4,6)\)). A three-agent group with five items supplies two reservations since every item has at least two observers, so any two rows cover all five and at least two rows have length at least two. This gives \(s\) triples and the remaining pairs as required.
+
+\Needspace{8\baselineskip}\section{One marked pile}
+Let \(s=3,4\) and \(u=s+1\). If some agent \(p\) belongs only to groups of surplus at least \(s+1\), give her \[
+                      b=\min(s+2,\lfloor r\rfloor+2)
+\] cheap items. Give every other agent one cheap item and give \(s+2-b\) of them a second. There are at most two such extras. For two, choose owners in no common group of surplus one. Maximal such groups are disjoint by submodularity and strict surplus, and the other \(n-1\) agents see at least \(n+s\) items by (1). These demands satisfy Hall, including for groups through \(p\). At \(r\le s+1\) add one empty item to each pile except \(p\)'s. The long pile leaves \(b-1\le r+1\). Single owners with an empty item leave \(r\le b\), and if any other triples occur then \(r+1\le b\). At \(r>s+1\) the long pile leaves \(s+1\) and all others can start with empty singletons. Use singleton exchanges.
+
+We may therefore assume that every agent lies in a group of surplus at most \(s\). Such a group misses at least two agents by (1), so every row has length at most \(n+s-2\). If a pair has fewer than two observers use Section 9, starting with unique pairs. Otherwise it suffices to find a \textbf{light triple}, meaning a triple of nonempty items with at most one observer.
+
+\step{Counting light triples}
+
+Let \(K\) be the union of all groups of surplus at most two, \(R=[n]\setminus K\). Match the members of \(K\) to distinct cheap items and temporarily erase their matches. No member of \(K\) can observe a surviving triple, since her group loses at least its size in matches. If \(R\) is empty any three of the \(s+1\) survivors suffice. Otherwise put \[
+ F(B)=\min_{D\subseteq K}f(B\cup D),\qquad B\subseteq R.
+\] By submodularity, \(F\) is submodular and the largest minimizing extensions \(B^*\) exist and respect inclusion. Every nonempty \(B\) has \(F(B)\ge3\), and each agent of \(R\) belongs to a set of value at most \(s\). Write \(P(B)\) for the surviving part of \(N(B^*)\). We have \(|P(B)|\le |B|+F(B)\) and \[
+ |P(B)\cap P(C)|\le F(B)+F(C)-F(B\cup C)+|B\cap C|.
+\] Indeed count the original intersection by union and subtract the matches of common agents in \(K\). Equality in submodularity for \(F\) implies \(P(B)\cap P(C)\subseteq P(B\cap C)\) since the intersected extensions minimize and their neighborhood is the full neighborhood intersection. For any specified \(G\) we can have \(|P(G)|=|G|+F(G)\). Match \(G^*\cap K\) inside \(N(G^*)\), the other members of \(K\) outside it by Hall using \(f(G^*\cup J)\ge f(G^*)\) for each subset \(J\) of those members.
+
+Call nonempty sets of value three tight here. Cover \(R\) by the maximal tight sets and the maximal sets of value at most \(s\) containing an agent in no tight set. The latter occur only for \(s=4\) and have value four. Maximal tight sets are disjoint and any member of the second kind meeting one contains it by submodularity. Choose a largest cover member \(G\) of size \(g\) and make the erasure just specified. Every surviving row in \(R\) has length at most \(g+s\).
+
+If \(G\) is tight no other cover member meets it. Its union with another member has strictly larger value than that other member by maximality. Thus every outside row in \(R\) sees at most two of \(P(G)\). For \(s=3\) join each pair of \(P(G)\) with each of the \(|R|-g+1\) outside items. Only the \(|R|-g\) outside agents of \(R\) could observe the triples and each covers at most \(g+1\), ruling out double coverage. For \(s=4\) pad \(P(G)\) with one survivor to a set \(X\) of size \(g+4\). Outside rows in \(R\) see at most three items of \(X\).
+
+For \(F(G)=4\) take \(X=P(G)\). A disjoint cover member sees at most three of \(X\) by the intersection bound. A meeting member \(H\) extending outside has value four and \(F(G\cap H)=3\), \(F(G\cup H)=5\) by maximality and submodularity. Discard the pairs in \(X\) contained in any \(P(J)\) for a maximal tight subgroup \(J\) of \(G\). By the equality rule, agents of such a meeting member cannot see a retained pair. For tight \(G\) discard nothing.
+
+The tight subgroups in the value-four case use at most \(g-1\) agents. For \(g\ge2\) we discard at most \(\max(6(g-1),\binom{g+2}2)\) pairs. Indeed a part of size \(b\) costs at most \(\binom{b+3}2\). Pad to total size \(g-1\) by singletons. Convexity puts all excess above one in a single part for fixed part count, and convexity in that part's size gives the stated endpoints. For \(g=1\) discard nothing. In all cases at least \(3(g+1)/2\) pairs remain by subtraction. Join each retained pair to each of the \(|R|-g+1\) survivors outside \(X\). A possible observer sees at most three items inside, accounting for at most \(3(g+1)\) triples since \(\binom i2(g+4-i)\le3(g+1)\) for \(i\le3\). The \(|R|-g\) possible observers cannot cover every triple twice.
+
+\step{Completing the reservations}
+
+Give a light triple to its sole observer if present, otherwise to any observer of two of its items. Call this owner \(p\). On the remaining \(n+s-2\) items seek \(s-1\) reservations excluding \(p\). Suppose the formula in Section 9 gives at most \(s-2\).
+
+At \(h=0\) every surviving pair retains an observer. At \(h=1,d\le s-3\) some surviving item missed by \(p\) exists by the row bound since she sees at least two items of her triple. All pairs through it retain an observer. In either case all surviving items are connected and \(\lfloor(n+s-2-d)/2\rfloor>s-2-h-d\).
+
+Only \(s=4,h=2,d=0\) remains. If no pair survives, both deleted agents must see all \(n+2\) remaining items by the pairs through an item missed by \(p\). At equality in the row bound a group of \(n-2\) agents containing one deleted agent has exactly that row as neighborhood. It excludes \(p\) and contains a surviving agent if \(n\ge5\). She sees at least two items by strict surplus. At \(n=4\) the single survivor sees at least four items by (1) on three agents and at most two of the light triple. This too gives a pair. Thus the reservations exist, completing the case.
+
+\Needspace{8\baselineskip}\section{Six spare items and four extra chores}
+Here \(s=4,u=6\). The applications of this case have \(n\ge5\). Indeed on the original population \(n\ge5\), and after removing a nonempty minimizer or an isolated group, (1) holds also on the full remainder, giving \(n\ge u-1\).
+
+First try four cheap chores apiece to two agents and one to everyone else. By the prescribed-test success rule this gives bounded EFX. If that fails, seek four reservations and two marked piles as in Section 9. Give priority to two disjoint unique pairs with different observers. Next use a disjoint unique and unobserved pair, then two disjoint unobserved pairs. The latter two cases were proved in Section 9.
+
+\step{Two unique pairs with different observers}
+
+Mark their four items. There are \(n+2\) unmarked nonempty items.
+
+Let \(p,q\) be their observers. Two unmarked reservations outside \(p,q\) suffice. Give them empty fillers and give \(p,q\) their marked pairs with spare nonempty fillers. At least \(n-1\) unmarked items are visible outside \(p,q\) by (1).
+
+Suppose two reservations do not exist. If two or more eligible rows have unmarked size at least two, their union has size at most their number plus one. Indeed every two have union at most three by Hall. A size-three row contains all the others, or the rows are intersecting two-sets. Counting the remaining rows gives at most \(n-1\) visible items. Equality requires three unmarked items internal to \(p,q\). Each sees at least two of these by (1).
+
+Release a marked item, which must be visible outside \(p,q\) by (1). Give its owner the other member of her pair and two of the internal items. Give the other owner her pair and the third internal item, choosing the split by Hall so both triples are entirely cheap. Neither is observed from outside. There are now \(n\) visible items for the \(n-2\) eligible rows, which still include at least two of size at least two. The same union bound gives two reservations.
+
+In the last case there is exactly one eligible row \(z\) of unmarked size at least two. The other \(n-3\) agents each see at most one unmarked item. At least five unmarked items are internal to \(p,q,z\), so by (1) there are exactly five and those \(n-3\) agents have distinct unmarked neighbors outside the five. The two quadruples are feasible. To see Hall, \(p\) or \(q\) alone sees her marked pair and at least two internal items. Together they see all four marks and at least four internal items. With \(z\) added, either one sees in union at least four internal items, and all three see five. Add the distinct outside neighbors for every other agent present. Sets omitting \(p,q\) have only unit demands. This contradicts the initial test.
+
+\Needspace{8\baselineskip}\section{Counting with overlapping low-surplus groups}
+Assume now that none of the three configurations in Section 11 occurs and that the two-quadruple matching fails. In particular no two unobserved pairs are disjoint. Put \[
+ K=\bigcup_{f(B)\le2} B,\qquad R=[n]\setminus K,\qquad
+ F(A)=\min_{D\subseteq K} f(A\cup D)\quad(A\subseteq R).
+\] We adapt the projected count in Section 10 to allow three omissions. Distinct maximal groups of surplus two can now overlap. We first prove the assertion about \(F(R)\) that replaces disjointness.
+
+The function \(F\) is submodular by comparing unions and intersections of minimizing extensions. Write \(A^*\) for the largest such extension, which exists by closure under union. If \(A\subseteq B\), then \(A^*\subseteq B^*\) by the same comparison. Every nonempty \(A\subseteq R\) satisfies \(F(A)\ge3\).
+
+\step{A matching across a cut}
+
+For \(G\subseteq R\) let \(C=G^*\), \(Y\) be the nonempty items outside \(N(C)\) and \(J=[n]\setminus C\). For every nonempty \(D\subseteq K\setminus C\), the number of neighbors in \(Y\) is at least \(|D|+1\) by maximality of \(C\). Temporarily match each member of \(C\cap K\) to a distinct item in \(N(C)\) by Hall. Let \(X_0\) be the unmatched items of \(N(C)\).
+
+For each \(i\in K\setminus C\) choose a group \(B_i\) containing \(i\) with \(f(B_i)\le2\). Set \(D_i=B_i\setminus C\). Then \[
+ |N(D_i)\cap X_0|+|N(D_i)\cap Y|
+        \le |D_i|+2 .
+\] Indeed \(B_i\subseteq K\) and the \(|B_i\cap C|\) erased matches are distinct neighbors of \(B_i\). Hence \(D_i\) collectively sees at most one item of \(X_0\). If \(i\) sees one, denote it by \(x_i\). In that case \(D_i\) sees exactly \(|D_i|+1\) items of \(Y\).
+
+\textbf{Cut lemma for arbitrary counts.} Independently of the pair cases, take \(G=R\ne\varnothing\) and allow any \(L=n+u\) with \(F(R)<u\). Under strict surplus there are at least \(\min(|X_0|-1,|Y|)\) disjoint unobserved pairs across \(X_0,Y\). Here \(J\subseteq K\) is nonempty, \(|X_0|=|R|+F(R)\ge4\) and \(|Y|\ge |J|+1\).
+
+Join \(x\) to \(y\) if nobody sees both. Take \(P\subseteq X_0\) of size \(p\ge2\) with \(b<|Y|\) neighbors. Every other \(y\) has a common observer with each \(x\in P\). These observers belong to \(I=\{i\in J:x_i\in P\}\) since \(C\) misses \(Y\). Thus \(|I|\ge p\).
+
+Match \(J\) into \(Y\), avoiding one of the \(b\) neighbors when \(b>0\), by strict expansion. For each \(j\in I\) matched outside those \(b\), its match requires at least \(p-1\) other witnesses \(i\in I\) with \(x_i\ne x_j\). Then \(j\notin D_i\). Each \(i\) can serve only once since \(D_i\) has only one neighbor in \(Y\) beyond its own matches. An unmatched item outside the \(b\) likewise requires \(p\) such witnesses from the same budget of \(|I|\).
+
+Thus \(b=0\) is impossible since \(Y\) has an unmatched item. For \(p\ge3\) and \(1\le b\le p-1\), at least \(|I|-p+2\) agents of \(I\) are matched outside the \(b\). This too is impossible since \((p-1)(|I|-p+2)>|I|\). So each \(P\) either reaches all of \(Y\) or has at least \(p-1\) neighbors, also true for \(p\le1\). Adding \(\max(1,|X_0|-|Y|)\) universal dummy neighbors proves the lemma by Hall.
+
+If \(M(\{i\})\le1\) everywhere, then \(|J|\ge2\) since all of \(Y\) is internal to \(J\). The lemma then gives at least three pairs. Returning to \(u=6\), even two such pairs are excluded, so \(F(R)=6\) whenever \(R\) is nonempty.
+
+\step{\texorpdfstring{A single agent in \(R\)}{A single agent in R}}
+
+If \(R=\{p\}\) the claim gives Hall for seven cheap slots at \(p\) and one at every member of \(K\). Let \(U\) be the seven matched to \(p\), and \(e_i\) the item of \(i\in K\). Every group of surplus at most two sees at most two items of \(U\), since its members already have distinct matches outside \(U\). At least six items of \(U\) are visible to \(K\) by (1).
+
+Choose three agents of \(K\) with distinct visible items from \(U\), starting with an agent \(i\) who sees two if one exists, and any agent seeing one otherwise. At each later choice take an item unseen by the previously chosen agents. Their rows cover at most four of the six or more visible items. Reserve each chosen item with its owner's \(e_j\). Give \(i\) a filler from the four remaining items of \(U\) that she does not see. Give \(p\) the other three, and use empty fillers for the other reservations.
+
+If no member of \(K\) sees two items of \(U\), nobody in \(K\) observes \(i\)'s triple. Otherwise a member of \(K\) seeing \(e_i\) belongs to a group \(B\) of surplus at most two. If she sees the two items from \(U\) in that triple, \(B\) has exhausted its neighborhood on those two and the matches of its own members. Thus \(i\in B\). But \(i\) sees two items of \(U\) herself, excluding her filler, which would force three in \(N(B)\). This proves the construction since \(p\) has a completely cheap triple.
+
+\step{Bounding the rows}
+
+For \(|R|\ge2\), every \(p\in R\) lies in a set of \(F\)-value at most four. Otherwise, for each \(q\in R\setminus\{p\}\) some set containing \(p,q\) has \(F=5\). Indeed singleton demands require only unit expansion, groups with exactly one quadruple require surplus three, and the only possible Hall failure is with both quadruples. The union of these sets still has value at most five, since every intersection through \(p\) has value at least five. This contradicts \(F(R)=6\).
+
+Consequently when \(|R|\ne1\) every agent belongs to an original group with surplus at most four. Such a group omits at least three agents by (1) and \(L=n+6\). Every row has size at most \(n+1\). At equality there is a group of \(n-3\) agents whose entire neighborhood is that row.
+
+\step{A light triple survives any three omissions}
+
+For \(R=\varnothing\) match one cheap item per agent and temporarily erase them. No agent sees three of the six remaining items, by the same group count as above. Any three still present suffice. Assume \(|R|\ge2\).
+
+Call a nonempty set in \(R\) tight here if \(F=3\). Cover \(R\) with the maximal tight sets and the maximal sets of \(F\)-value at most four containing a member in no tight set. The latter have value four. Maximal tight sets are disjoint by submodularity. Any member of the second kind meeting a maximal tight set contains it. Choose a largest cover member \(G\), write \(g=|G|\), \(t=|R|-g\), and use the cut \(C=G^*\) above. Complete the matching of \(K\) by matching \(K\setminus C\) into \(Y\). Erase all these matches for counting only. No member of \(K\) observes a surviving triple.
+
+For \(A\subseteq R\) let \(P(A)\) be the surviving part of \(N(A^*)\). These sets respect inclusion, \(P(G)=X_0\) has size \(g+F(G)\) and \(|P(A)|\le |A|+F(A)\). In particular every surviving row of \(R\) has size at most \(g+4\). Counting the common neighborhood before erasure and subtracting the matches of common agents in \(K\) gives \[
+ |P(A)\cap P(B)|\le F(A)+F(B)-F(A\cup B)+|A\cap B|. \tag{6}
+\] When equality holds in submodularity for \(F\), the intersection is contained in \(P(A\cap B)\). Indeed the intersected extensions then minimize, and their neighborhood intersection is exactly the neighborhood of their intersection.
+
+For \(t\le2\) first erase \textbf{only} the matches inside \(C\). At least two members of \(Y\) survive the prescribed omissions by \(|N(C)|\le n+1\). If two or more items of \(X_0\) survive, form all triples with two there and one in \(Y\). Only the \(t\) members of \(R\) outside \(G\) can observe them, by the cut bound on \(K\setminus C\). Double coverage would force \(t=2\) and both agents to see all those surviving items. After erasing the other matches this would still leave at least \(|R|+3=g+5\) items in both rows, impossible. If fewer than two of \(X_0\) survive, erase the other matches straight away. Every remaining triple meets \(Y\), so the same contradiction follows.
+
+\step{\texorpdfstring{The count for \(t\ge3\)}{The count for t >= 3}}
+
+Erase all matches. Pad \(P(G)\) to a set \(X\) of size \(g+4\), leaving \(t+2\) items outside. If \(G\) is tight, maximal size makes it disjoint from every other cover member. By (6) each outside row then sees at most two items of \(P(G)\) and at most three of \(X\).
+
+If \(F(G)=4\), discard from consideration as pairs in \(X\) all pairs contained in \(P(J)\) for a maximal tight subgroup \(J\) of \(G\). A disjoint cover member sees at most three items in \(X\) by (6). A meeting cover member \(H\) extending outside \(G\) must have value four, with \(F(G\cap H)=3\) and \(F(G\cup H)=5\) by submodularity and maximality. Equality holds, so such a member sees no retained pair in \(X\).
+
+The discarded count for \(g\ge2\) is at most \(\max(6(g-1),\binom{g+2}2)\). Indeed the disjoint tight subgroups occupy at most \(g-1\) agents. A part of size \(b\) costs at most \(\binom{b+3}2\). Pad to \(g-1\) with singleton parts. At fixed number of parts convexity puts all the excess in one part, and convexity in that size gives the two stated endpoints. For \(g=1\) or tight \(G\) discard nothing.
+
+Form blocks from the sets \(H\setminus G\) just described, merging any two that overlap or have intersecting outside neighborhoods \(P(G\cup W)\setminus X\), with \(W\) the current block. Each block has \(F(G\cup W)=5\) and at most \(|W|+1\) neighbors outside \(X\) among the survivors. This persists on merging by submodularity for meeting blocks and by (6) for disjoint ones sharing an outside item. Here any proper extension of \(G\) has value at least five. No block contains all \(t\) agents since \(F(R)=6\). There are no blocks for tight \(G\).
+
+Let \(w\) count block agents and \(a=t-w\) the other outside agents. Omit three survivors including all prescribed omissions still present. With \(d\) omissions in \(X\), there remain \(x=g+4-d\) inside and \(y=t-1+d\) outside. If all \(y\) lie in one block neighborhood then \(a\le2-d\). At \(d=2\) that block would contain all \(t\) agents. For \(d=0,1\) the discarded-pair bound leaves more than \(3a/2\) retained pairs in \(X\), checked by subtracting it from \(\binom{x}2\). With any fixed outside item the \(a\) agents cannot cover all these pairs twice.
+
+Otherwise some two outside items lie in no common block neighborhood, since \(y\ge2\) and those neighborhoods are disjoint. Suppose all triples have at least two observers. Using first this pair, then every inside pair with a fixed outside item, then all outside pairs in no common block, gives \[
+ 3a\ge2x,\qquad 3a<x(x-1)\ \Longrightarrow\ y\le2w,\qquad
+ 2x\left(\binom y2-\binom{w+1}2\right)\le3a(g+1)^2/2 .
+\] Only the \(a\) agents can observe such a pair together with an inside item. Each sees at most three inside items. For the middle implication each outside item must then belong to a block neighborhood. For the last inequality at most \(\binom{w+1}2\) pairs lie in block neighborhoods, by summing over block sizes. Each remaining observer seeing \(i\le3\) inside items accounts for at most \(i\binom{g+4-i}2\le3(g+1)^2/2\) triples of the required form.
+
+Put \(v=g+1\), \(z=3-d\), \(\ell=a+1-z\). Then \(x=v+z\), \(y=w+\ell+1\), and \(\ell>0\) by \(3a\ge2x\). We need \(Q=x\ell(2w+\ell+1)/a\le 3v^2/2\). Now \(\ell(\ell+1)/a\ge a+3-2z\) since \((1-z)(2-z)\ge0\). If \(3a<x(x-1)\) then \(w\ge\ell+1\), making \(Q\) at least \(3x(a+3-2z)\). Using \(3a\ge2x\) this exceeds \(3v^2/2\) by at least \(v^2/2+(9-2z)v+9z-4z^2\), positive except possibly at \(z=3,v=2\), where \(x=5,a\ge4\) suffice directly.
+
+Otherwise \(Q\) is at least \(x(x(x-1)/3+3-2z)\). Six times the difference from the right side is \[
+ v(2v^2-11v+18)+(6v^2-16v+18)z+(6v-14+2z)z^2>0 .
+\] Both quadratics have negative discriminants and the final term is nonnegative for integer \(z\). \(\square\)
+
+\Needspace{8\baselineskip}\section{Completing the allocation}
+Use the row bound and light triples from Section 12. An agent with a unique pair may have no third cheap item.
+
+\textbf{Two remaining reservations.} Let \(S\) contain at least \(n\) available nonempty items. Exclude owners \(p,q\) with \(q\) seeing at least two items outside \(S\). Suppose every pair through some \(j\in S\) in this set has at least two observers other than \(p\). Two reservations exist on \(S\) outside \(p,q\).
+
+Indeed each such pair still has an eligible observer. Some eligible \(z\) sees \(j\) and two further items since there are at least \(n-1\) pairs and only \(n-2\) eligible agents. If two reservations are impossible, \(z\) sees the entire set. Otherwise a pair joining \(j\) to an item missed by \(z\) could be assigned alongside her two further items. No other eligible agent can then see any pair since \(|S|\ge5\). Hence \(q\) sees all of \(S\), exceeding her row bound \(n+1\).
+
+\step{Some pair has a unique observer}
+
+Let this pair be \(x,y\) and its observer \(p\). Every pair disjoint from it has at least two observers or has sole observer \(p\), by the cases already handled. If possible choose a third item \(c\) cheap to \(p\). Omit \(x,y\) and \(c\) if available, padding to three omissions if needed. Choose a light triple \(U\) disjoint from them.
+
+If \(p\) misses some item of \(U\), assign \(U\) to its sole observer \(q\) if there is one. Otherwise choose \(q\) observing a pair of \(U\) through an item missed by \(p\). Of the \(n+1\) items outside \(x,y,U\), at least one is unseen by \(p\). Every pair through it has at least two observers besides \(p\). Apply the observation, and give \(p\) her pair with a spare nonempty filler.
+
+Suppose \(p\) sees all of \(U\). If \(q\ne p\) sees two of those items, give her \(U\) and give \(p\) the entirely cheap triple \(x,y,c\). The item \(c\) exists in this case. At least one of the remaining \(n\) items is unseen by \(p\), so again apply the observation. Only \(p\) can be an extra observer of \(U\).
+
+Finally suppose only \(p\) sees any pair in \(U\). Give \(p\) her pair and one item of \(U\). Choose an item \(b\) outside \(x,y,U\) unseen by \(p\). The pair of \(b\) with one of the other two items of \(U\) has two or more observers, so give one of them, \(q\), the last two items of \(U\) together with \(b\). Nobody observes that triple. There is still an item unseen by \(p\) among the \(n\) remaining, since \(p\) sees all five items of \(x,y,U\). Apply the observation. Choosing \(b\) first avoids requiring a third cheap neighbor of \(q\).
+
+\step{Some pair is unobserved and no pair is unique}
+
+Use the unobserved pair as an ordinary pile. All pairs disjoint from it have at least two observers. Choose a light triple avoiding that pair and assign it to its sole observer \(q\) if present, otherwise to any observer of two items there.
+
+Seek three reservations on the remaining \(n+1\) items outside \(q\). For \(h=0,d\le2\) in the reservation formula every surviving pair still has an eligible observer, so all items lie in one component. For \(h=1,d\le1\) at least one remaining item \(j\) is unseen by \(q\) since she sees at least two outside. Each pair through \(j\) had at least two observers besides \(q\), so the same connectivity holds. These bounds suffice.
+
+For \(h=2,d=0\), if no pair survived, both deleted agents would see every pair through such a \(j\), hence all \(n+1\) remaining items. By the row equality case in Section 12 one of them belongs to a group of \(n-3\) agents whose rows lie entirely among those items. For \(n\ge6\) this group excludes \(q\) and contains a surviving agent. She sees at least two items by strict surplus, a contradiction. For \(n=5\) the two deleted agents already exhaust their rows on the remaining items. The unobserved pair requires four different agents outside them, since a private item would give a unique pair by strict surplus. There are only three.
+
+\step{All pairs have at least two observers}
+
+Choose two disjoint light triples by applying the count twice. Assign the sole observers when present. A triple without an observer has three disjoint sets of pair observers with at least two agents apiece, so a choice avoiding any specified owner is possible. If the same agent is the sole observer of both triples, give her one and give another observer of a pair the other. The extra observer has an entirely cheap triple.
+
+Call the owners \(p,q\). Among the \(n\) remaining items some item is unseen by \(p\) since she sees at least two items outside. Apply the observation once more. The two unfilled reservations receive empty items in each of the two-triple constructions, and all remaining nonempty items pair with empties. This completes the bounded lemma on every instance needed in Section 3 and hence proves Theorem P. \(\square\)
+
+\Needspace{8\baselineskip}\section{Algorithm and evidence}
+The reference allocator takes \(n\), a list of masks and an exact ratio \(r\). It returns piles of labelled item indices. Use explicit chores as the input model. The following details give a polynomial implementation.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(m\le n\) give at most one item per agent. Up to \(2n\), greedily hold one cheap item per agent in turn, skipping agents with none left and stopping at \(m-n\) matches. Give each matched agent a singleton from the remaining items. Distribute the rest as pairs and singletons to unmatched agents. If any pairs are needed every unmatched agent sees all items still in play as high, by the greedy rule. This is EFX. Restore each held item by singleton exchange. This gives the short-inventory step directly for our domain.
+\item
+  Small sets can be enumerated. To detect a violation of the second cap in an allowed proper set, match each internal item to two available slots per observer or a single shared extra slot. Hall fails precisely when some subset violates the cap. Start by excluding one agent, trying all choices. Shrink the allowed set whenever excluding another agent preserves a violation. Finding internal assignments and up to three extra owners takes polynomial time.
+\item
+  At four agents or in the final exceptional cases one can enumerate all partitions on at most sixteen items. This also lets the implementation skip deferral, needed in the proof only to bound the mask sizes for the exceptional lifts. For a larger removed group with at most three agents left, try the internal placements and the stated shared items and search the constant-size remainder. In the no-sharing case of Section 1 the recursion on \(C\) reduces population.
+\item
+  Minimize \((n+1)f(S)-|S|\) by a minimum cut. Source arcs to agents have capacity \(n+2\), agent arcs to their cheap items are unrestricted and item arcs to the sink have capacity \(n+1\). Taking the source side gives a largest minimizer. An isolated group of surplus one in a strict instance must be a connected component, so is easy to find. Each recursion reduces population.
+\item
+  Try the special owner sets of Sections 4, 10 and 11 by slot matching. The remaining constructions all have \(s\) triples and otherwise pairs. Enumerate \(s\) owners and disjoint triples containing two or more items cheap to their owners. Write \(D\) for the owners with entirely cheap triples. Retain candidates in which nobody outside \(D\) observes a triple. Join two remaining items if nobody outside \(D\) observes their pair. A perfect matching gives the other piles in arbitrary order. These tests cover every remaining construction, bypassing a search for the minimizing deletions in Section 4.
+\end{itemize}
+
+Since \(s\le4\), this uses polynomially many choices, matches and comparisons with polynomial bit lengths. The exponent can be large.
+
+\step{Exact checks and limitations}
+
+The proof's finite part contains 341,975 successful projection witnesses and 15,920 full allocations. The independent verification program checks 20,199,026 directed comparisons including projection bounds, with 150,129 tests at \(s\le k\), 46,025 overload tests at \(s>k\) and 424,543 tests in the last removal. Counts include price intervals. The verifier checks affirmative witnesses and all branches needed for coverage. A second checker instead enumerates multisets with explicit empty masks, compares slopes and intercepts in \(r-1\), and reconstructs shared extensions. It reaches the same 15,920 exceptional profiles via 105,988 tests across intervals.
+
+A separate exercise of the allocator uses 2,347 examples and 3,434 intervals. For general instances the intervals cover all \(r\ge1\), and for bounded examples all \(r\ge2\). The example checker recomputes 698,046 directed comparisons and 51,052 deletion bounds at exact endpoints. It also enumerates 106,752 nonempty agent subsets on bounded examples. Of 331 examples at the five- and six-agent sizes in Proposition O, 51 fail the two-quadruple test by Hall. These examples exercise the implementation. The proof of the bounded lemma is in Sections 3 through 13.
+
+The small-complement verification is self-contained and requires no earlier five- or six-agent census. The theorem concerns complete EFX for a common positive cost pair only; it leaves open unrestricted arbitrary inventories, personalized cost pairs, and Pareto efficiency (He and Tao \cite{ht} show EFX and Pareto optimality can be incompatible for positive bi-valued chores for every \(n\ge4\)). For context, Kobayashi, Mahara and Sakamoto \cite{kms} establish EFX for \(m\le 2n\) under general additive chores, Lin, Wu and Zhou \cite{lwz} study approximate EFX with fractional Pareto optimality for bi-valued chores (exact at ratio two), and Davidiuk, Dementiev and Ignatiev \cite{ddi} establish EFX with Pareto optimality for two chore types (two distinct columns). The reference implementation \code{supplement/construct.py} uses an explicit iterative frame stack for linear-depth reductions so large populations do not exceed Python's recursion limit.
+
+\step{A lift with positive deficiency}
+
+Take five agents numbered from zero, and read the following list of decimal masks with bit \(i\) denoting agent \(i\). Item indices also start at zero. \[
+ (3,6,12,24,17,7,14,28,25,19,1,0,0,0).
+\] At \(r=7/2\) the reference construction gives the following piles, in agent order. \[
+ (10,4,5,8),\qquad (1,6,9,0),\qquad (11,2),\qquad (12,3),\qquad (13,7).
+\] The first two owners each have four cheap chores. Each of the other three has an empty item and a cheap item. A quadruple leaves three. A pair leaves \(7/2\) and each rival pile costs at least four. Thus the solution is bounded.
+
+Now append four masks \((97,0,0,0)\) and add agents 5 and 6. Their only cheap item, index 14, is also cheap to agent 0. The two new agents have deficiency one. Give agent 5 items 14 and 15, and agent 6 items 16 and 17. The new piles cost at least \(9/2\) to each original agent. Every original pile costs at least seven to each new agent. This gives a complete EFX allocation at seven agents and eighteen chores while keeping the five original piles unchanged.
+
+\clearpage
+\Needspace{8\baselineskip}\section{A construction for a variable number of extra chores}
+The part of Section 4 without an eligible agent gives a result beyond the fixed bound. In this section \(s\) can grow with \(n\). We use the same masks and surplus notation.
+
+\textbf{Proposition Q.} Suppose \(2\le s\le n\), \(m=2n+s\), \(s\le u\le2s\) and each agent lies in some group of surplus at most two. Suppose also that \[
+             f(A)\ \ge\ \max(0,s-n+|A|)\qquad(A\subseteq[n]).
+\] For every common pair \(1,r\) with \(r\ge1\) there is a bounded complete EFX allocation, computable in polynomial time even when \(s\) is part of the input. At \(u=2s-1\) and \(u=2s\) the displayed condition can be replaced by \(f\ge0\).
+
+\textbf{Proof.} Match one cheap item \(e_i\) per agent with \(s\) distinct owners getting a second cheap item. To see feasibility, give each owner two slots, one accepting also any of \(n-s\) dummy items. The displayed conditions are precisely Hall's inequalities for sets of first slots and for sets of both slots. Keep just \(s\) real second items. Erase all \(e_i\) from the nonempty items to form \(U\) of size \(u\), retaining the \(s\) matches as a feasibility witness. Each agent sees at most two members of \(U\) by her group of surplus at most two. In the last two counts \(u=2s-1,2s\) one can instead start with any cheap matching of one apiece. A maximal matching into \(U\) then has size at least \(\lceil u/2\rceil=s\), as in Section 4.
+
+Among matchings of size \(s\) into \(U\) maximize the number of selected agents seeing two members of \(U\). Use their matched items \(x_i\) with \(e_i\). As in Section 4, a pair \(e_i,x_i\) excludes at most one of the \(u-s\) remaining items as filler, namely a filler making the triple entirely cheap to some observer. If an exclusion exists, \(i\) herself sees the excluded item. If all pairs exclude the same item, exchange it with one \(x_i\). The objective is unchanged. The other \(s-1\) pairs now accept every remaining item.
+
+Each filler now has at least one possible destination since \(s\ge2\). Any two or more fillers together reach all \(s\) pairs. Thus Hall places all \(u-s\le s\) fillers. Use empty items in the other selected piles and one per unselected owner with her match. Each pile has a high item for every observer, and every deletion costs at most \(r+1\). This proves the claim. The construction uses ordinary bipartite matching: first find a maximum matching into \(U\) restricted to rows seeing two members of \(U\), retain \(s\) edges if at least \(s\) exist, and otherwise augment in the full graph to size \(s\) (preserving coverage of the matched degree-two rows and hence maximizing the objective). One may check the group hypothesis by minimizing surplus under each compulsory agent using the cut of Section 14 with equal source and sink weights. \(\square\)
+
+For example, at \(s=n\), if each agent sees exactly three items and each item is cheap to exactly one agent, all \(3n\) items are nonempty and the construction applies. It also allows shared items, for example for even \(n\ge4\) by using disjoint blocks of two agents who both see the same four items and no others, with \(s=n/2\) and \(n/2\) empty items. The neighborhood hypotheses remain essential to this argument.
+
+The separate implementation was exercised on 411 instances, 205 with \(s>4\) and the largest with \(s=22\). The checker inspects the pile structure and verifies the absence of a common cheap observer in each pile, which suffices for the whole price range. Ten examples used the swap.
+
+\step{Larger starting inventories}
+
+Both results can be applied after removing chores that are cheap for at least \(n-1\) agents and full rounds of \(n\) empty items. Use these reductions while the inventory exceeds \(2n+4\), stopping whenever a theorem applies. Restore in reverse order by Section 1. Every reduction in this range leaves more than \(n\) items, as required when restoring a full round. For example, when \(n\ge4\), after removing all items cheap to at least \(n-1\) agents while above the bound, if at most \(n+5\) nonempty items remain, full rounds suffice to reach Theorem P. Indeed while more than \(2n+4\) items remain at least \(n\) are empty. This extension preserves complete EFX. The stronger deletion bound need not persist under restoration.
+
+
+\Needspace{8\baselineskip}
+\section*{Reproduction, authorship, and AI disclosure}
+\noindent The accompanying \code{supplement/} directory contains the two certificates (\code{projection.cert} and \code{lifts.cert}), both C++17 generators (\code{project.cpp} and \code{lifts.cpp}), two independent exact Python verifiers (\code{verify.py} and \code{challenge.py}), the iterative polynomial-time allocator (\code{construct.py}), the Proposition~Q allocator (\code{variable.py}), the stored example verifier (\code{audit.py}), and the replay driver (\code{replay.py}). Running \code{python3 -B supplement/replay.py} verifies the manifest, both independent certificate checkers, negative controls, and all 2,347 stored examples using only the Python~3.10+ standard library. Adding \code{-{}-all} also regenerates all examples (using NetworkX), runs large-population stack tests ($n=510, 800$), recompiles both C++17 generators, and checks byte-identical certificate regeneration.
+
+\medskip\noindent\textbf{Use of AI tools and review.}\enspace
+OpenAI Codex was used to develop the mathematical arguments, algorithms, generators, verifiers, and initial research note. A separate read-only Codex session conducted an independent adversarial referee review of all fifteen proof sections, re-derived the Tutte--Berge and counting inequalities, independently reconstructed all 341,975 projection witnesses and 15,920 lifted profiles in memory, and identified the local exposition fixes in Section~9 and Section~15 and the iterative-stack repair in \code{construct.py} incorporated in this preprint. Google Gemini (Antigravity) assisted with publication preparation, literature cross-checks, the iterative allocator revision, and reproducibility verification. The author takes full responsibility for the content. No human specialist has refereed this preprint, and no priority is claimed.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ht} W. He and B. Tao.
+EFX for additive chores: Nonexistence, Pareto incompatibility, and bi-valued existence.
+\href{https://arxiv.org/abs/2606.08872v3}{arXiv:2606.08872v3}, 2026.
+\bibitem{kms} Y. Kobayashi, R. Mahara, and S. Sakamoto.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{EFX allocations for indivisible chores: Matching-based approach}.
+\emph{Theoretical Computer Science} 1026, 115010, 2025.
+Numbering follows \href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\bibitem{lwz} Z. Lin, X. Wu, and S. Zhou.
+\href{https://doi.org/10.24963/ijcai.2025/440}{Approximately EFX and fPO allocations for bivalued chores}.
+In \emph{Proceedings of IJCAI}, pp. 3952--3960, 2025.
+\bibitem{ddi} V. Davidiuk, Y. Dementiev, and A. Ignatiev.
+EFX and PO allocation exists for two types of chores.
+\href{https://arxiv.org/abs/2612.15762v1}{arXiv:2612.15762v1}, 2026.
+\bibitem{goemans} M. X. Goemans.
+\href{https://math.mit.edu/~goemans/18438F09/lec3.pdf}{Lecture notes on non-bipartite matching (18.438, Lecture 3)}.
+Massachusetts Institute of Technology, 2009.
+\end{thebibliography}
+\end{document}
